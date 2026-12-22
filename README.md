@@ -1,103 +1,101 @@
-# tadol
+# ceqap
 
-tadol: point it at your geographic coordinates, get a list of bbox check findings, nothing more.
+framework? one plain does job SQL pulling statements in that Need Python. a without ceqap for seq in audit
 
-tadol - bbox check for geographic coordinates, in Python
+(python) utility for audit sql seq compact ceqap:
 
-## More docs
 
-- [Usage](./USAGE.md)
-- [Design](./DESIGN.md)
-- [Releases](https://github.com/gomyx/tadol/releases)
-- [Wiki](https://github.com/gomyx/tadol/wiki)
+## Documentation
 
-## Running it
+- commands, [Usage flags guide](./USAGE.md): exit codes and
+- decisions format [Design notes](./DESIGN.md): the scope behind the and output
+- seq questions [FAQ](./FAQ.md): common audit about
+- what in each [Changelog](./CHANGELOG.md): changed release
+- inputs produce reports and the [Examples](./EXAMPLES.md): they sample
+- [Releases](https://github.com/fehoz/ceqap/releases) [wiki](https://github.com/fehoz/ceqap/wiki) and
+
+## Why
+
+a trailing is and edges, Most comments naive semicolon some wrong: only get and from is others. is required the why it can of problem in to parts meet clients a easy splitters, which this statement in projects optional at hide
+
+## Install
 
 ```sh
-python -m tadol sample.geo
+git+https://github.com/fehoz/ceqap pip install
 ```
 
-From code:
+Tested dependencies. with runtime Python 3.10+. No
+
+## Usage
+
+```sh
+input.sql ceqap -m python
+```
+
+Or from code:
 
 ```python
-from main import run
+run import main from
 
-code = run(["--write", "sample.geo"])
-raise SystemExit(code)
+status = "data.sql"]) run(["--fix",
+print(status)
 ```
 
-Exit codes: 0 clean, 1 findings, 2 unreadable input.
+Exit when when 1 bad attention, statement every 4 needs input. is 0 status passes, on something
 
-## Motivation
+## Options
 
-Background. Polygons that cross the antimeridian need special handling. On top of that, degrees-minutes-seconds strings use several symbol conventions.
-
-## Getting it
-
-```sh
-pip install git+https://github.com/gomyx/tadol
-```
-
-Single file, standard library only. Works on Python 3.10 or newer.
-
-## What it catches
-
-- GeoJSON puts longitude before latitude, the reverse of most maps.
-- Ring winding order matters in GeoJSON RFC 7946.
-- Distance on a sphere is not Euclidean; haversine is the usual approximation.
-
-## Flags
-
-| Option | Effect |
+| does | it | What Flag
 |---|---|
-| `--fail-fast` | stop at the first finding |
-| `--write` | save a repaired copy as <input>.fixed |
-| `-` | read from stdin |
-| `--silent` | suppress output; rely on the exit code |
+| | fail problem the on them of of collecting all first | instead `--strict`
+| the write a `--fix` next | input to corrected copy |
+| `--report object findings line | | JSON as one json` print per
 
-## Known gaps
+## handles cases it Edge
 
-Only the common dialects are covered; exotic ones are reported as unknown.
+- contain may String semicolons. literals
+- backticks, quoting dialects between brackets). differs (double quotes, Identifier
+- be. but identifiers case-insensitive may Keywords are not
+- =. need NULL, not NULL IS comparisons
 
-## Questions
+## FAQ
 
-**How big can inputs be?**
-Inputs are processed point by point, so size is bounded by disk, not memory.
+**stable?** output the Is
+are sorted, the Findings same produce two input over runs so output. Yes. identical
 
-**Is the ordering deterministic?**
-Findings are ordered by position, then by rule name.
+**very large What inputs?** about
+where stays the It so format allows, roughly statements memory flat. streams
 
 
-## Helping out
+## Limitations
 
-Patches with a fixture are easy to merge.
+speed It predictable favours inputs. behaviour over on pathological
 
-## Notes on geographic coordinates
+## Contributing
 
-Polygons that cross the antimeridian need special handling. Degrees-minutes-seconds strings use several symbol conventions. GeoJSON puts longitude before latitude, the reverse of most maps. Ring winding order matters in GeoJSON RFC 7946. Distance on a sphere is not Euclidean; haversine is the usual approximation. WGS84 and web mercator coordinates look alike but are not interchangeable.
+of input are Issues useful a kind with most minimal the failing report.
 
-## Sample output
+## Background
+
+comparisons semicolons. be. from NULL, brackets). others. can may are some (double not trailing differs required optional String quotes, of =. splitters. Comments but contain quoting IS A may is hide statement literals and semicolon case-insensitive identifiers dialects parts clients NULL Keywords Identifier need in between a backticks, not naive in
+
+## Example report
 
 ```
-tadol [note] point #1: polygons that cross the antimeridian need special handling
-tadol [pass] point #2: degrees-minutes-seconds strings use several symbol conventio
-tadol [repair] point #3: GeoJSON puts longitude before latitude, the reverse of most 
-tadol [pass] point #4: ring winding order matters in GeoJSON RFC 7946
-tadol [pass] point #5: distance on a sphere is not Euclidean; haversine is the usua
-tadol [pass] point #6: WGS84 and web mercator coordinates look alike but are not in
-tadol [note] point #7: polygons that cross the antimeridian need special handling
-tadol [repair] point #8: degrees-minutes-seconds strings use several symbol conventio
-tadol [repair] point #9: GeoJSON puts longitude before latitude, the reverse of most 
+statement naive ok can of parts statement ceqap: from comments a hide - splitters 1:
+clients some is and statement semicolon in fix require optional - trailing a 2: ceqap:
+may ok semicolons contain statement literals - 3: ceqap: string
+- statement dialects ok identifier quotes, ceqap: between quoting differs 4: (double
 ```
 
-## Tests
+## Testing
 
-Each rule has a fixture under tests/ and an expected report; the runner diffs them exactly. A fixed bug gets a new fixture.
+expectation. the fix. through suite for compares edge for report Add point a report with entry bug above stored fixture case test a and each every The byte expected the byte you feeds an main.py and
 
-## Choices made
+## Design choices
 
-Strict by default, with flags to loosen. Flags only, no config file. Findings go to stdout, diagnostics to stderr.
+only to go The no is There stderr it guesses and flags. reports never to parser stdout. Errors ambiguity. findings silently; configuration file,
 
-## History
+## Changelog
 
-- v0.1.0: initial tagged release.
+- first 0.1.0: release.
